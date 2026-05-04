@@ -1,0 +1,255 @@
+🎯 STEP-BY-STEP EXECUTION (VERY EASY)
+
+You are already here:
+
+tanishk4646@TanishkVictus:/mnt/d/VC CODE/VS CODE PROJECTS/ass4$
+🔹 STEP 1: Create the C file
+
+Open terminal and type:
+
+nano tac.c
+
+
+STEP 3: Save and exit
+
+Press:
+
+CTRL + O → Enter → CTRL + X
+🔹 STEP 4: Compile the program
+gcc tac.c -o tac
+
+👉 If no error → good ✔
+
+🔹 STEP 5: Run the program
+./tac
+🔹 STEP 6: Give input
+
+Example:
+
+a+b*c-d
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------
+for python
+
+
+🚀 STEP-BY-STEP (PYTHON VERSION)
+🔹 STEP 1: Go to your folder (WSL)
+cd "/mnt/d/VC CODE/VS CODE PROJECTS/ass4"
+🔹 STEP 2: Create Python file
+nano tac.py
+🔹 STEP 3: Paste code
+
+Paste this clean version (formatted properly 👇):
+
+temp_count = 1
+
+def new_temp():
+    global temp_count
+    t = f"t{temp_count}"
+    temp_count += 1
+    return t
+
+def generate_tac(expr):
+    expr = list(expr)
+
+    # Handle * and /
+    i = 0
+    while i < len(expr):
+        if expr[i] in ['*', '/']:
+            op = expr[i]
+            t = new_temp()
+            print(f"{t} = {expr[i-1]} {op} {expr[i+1]}")
+            expr[i-1:i+2] = [t]
+            i = 0
+        else:
+            i += 1
+
+    # Handle + and -
+    i = 0
+    while i < len(expr):
+        if expr[i] in ['+', '-']:
+            op = expr[i]
+            t = new_temp()
+            print(f"{t} = {expr[i-1]} {op} {expr[i+1]}")
+            expr[i-1:i+2] = [t]
+            i = 0
+        else:
+            i += 1
+
+expr = input("Enter expression: ")
+generate_tac(expr)
+🔹 STEP 4: Save and exit
+
+Press:
+
+CTRL + O → Enter → CTRL + X
+🔹 STEP 5: Run program
+python3 tac.py
+🔹 STEP 6: Give input
+
+Example:
+
+a+b*c-d
+✅ OUTPUT
+t1 = b * c
+t2 = a + t1
+t3 = t2 - d
+⚠️ IMPORTANT
+
+✔ No spaces:
+
+a+b*c-d   ✅
+a + b*c   ❌
+
+✔ Only simple variables:
+
+a,b,c     ✅
+❗ IF PYTHON NOT WORKING
+
+Run:
+
+python3 --version
+
+If not installed:
+
+sudo apt install python3
+
+-----------------------------------------------------------------------------------------------------------------
+
+theory
+
+🧠 2. WHAT YOUR PROGRAM DOES
+
+👉 This program generates Three Address Code (TAC) for a given expression.
+
+🔥 KEY IDEA
+
+👉 Break complex expression into simple steps using temporary variables
+
+🔄 FLOW OF PROGRAM
+Input Expression
+        ↓
+Scan Characters
+        ↓
+Apply Operator Priority
+        ↓
+Generate Temporary Variables
+        ↓
+Print TAC
+🧠 3. EXPLANATION OF YOUR CODE
+
+Your program (from file):
+
+🔹 Step 1: Input
+scanf("%s", input);
+
+👉 Reads expression like:
+
+a+b*c-d
+🔹 Step 2: Handle HIGH PRIORITY (* /)
+if (input[i] == '*' || input[i] == '/')
+
+👉 Example:
+
+b * c
+
+👉 Output:
+
+t1 = b * c
+🔹 Step 3: Replace expression
+input[i - 1] = res[0];
+
+👉 Expression becomes:
+
+a+t1-d
+🔹 Step 4: Handle LOW PRIORITY (+ -)
+if (input[i] == '+' || input[i] == '-')
+
+👉 Example:
+
+a + t1
+
+👉 Output:
+
+t2 = a + t1
+
+👉 Final:
+
+t3 = t2 - d
+🧪 4. DRY RUN (VERY IMPORTANT)
+
+Input:
+
+a+b*c-d
+Step 1:
+b * c → t1
+Step 2:
+a + t1 → t2
+Step 3:
+t2 - d → t3
+Final TAC:
+t1 = b * c
+t2 = a + t1
+t3 = t2 - d
+📝 5. THEORY (WRITE THIS IN EXAM)
+✍️ Definition
+
+Three Address Code (TAC) is an intermediate representation where each instruction has at most three operands.
+
+✍️ Format
+result = operand1 operator operand2
+✍️ Example
+
+Expression:
+
+a + b * c
+
+TAC:
+
+t1 = b * c
+t2 = a + t1
+✍️ Working
+Identify operators
+Apply precedence
+Generate temporary variables
+Replace sub-expressions
+Print TAC
+✍️ Advantages
+Simplifies complex expressions
+Easy for optimization
+Used in compiler design
+🎯 IMPORTANT POINTS
+
+✔ Uses temporary variables (t1, t2, t3)
+✔ Follows operator precedence
+✔ Breaks expression step-by-step
+
+⚠️ LIMITATIONS (OPTIONAL TO WRITE)
+Only single-letter variables
+No parentheses handling
+🧠 6. VIVA QUESTIONS
+❓ What is TAC?
+
+👉 Intermediate representation with 3 operands
+
+❓ Why TAC?
+
+👉 Easy for optimization
+
+❓ What are temp variables?
+
+👉 Store intermediate results
+
+❓ Example?
+
+👉 a+b*c → t1=b*c, t2=a+t1

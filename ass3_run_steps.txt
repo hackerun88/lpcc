@@ -1,0 +1,208 @@
+flex english.l
+gcc lex.yy.c -o output
+./output
+
+Same steps for c_lexer.l and c_symbol_table.l.
+
+
+or
+
+STEP-BY-STEP EXECUTION
+🔹 STEP 1: Go to your folder
+
+Type this exactly 👇
+
+cd /mnt/d/VC\ CODE/VS\ CODE\ PROJECTS/ass3
+🔹 STEP 2: Check files
+ls
+
+👉 You should see:
+
+english.l
+c_lexer.l
+c_symbol_table.l
+🔹 STEP 3: Install flex & gcc (only once)
+sudo apt update
+sudo apt install flex gcc
+
+👉 If already installed → it will say already newest version
+
+🔹 STEP 4: Run C LEXICAL ANALYZER
+👉 For c_lexer.l
+flex c_lexer.l
+gcc lex.yy.c -o lexer
+./lexer
+🔹 STEP 5: Give input
+
+Type:
+
+int a = 10;
+
+Press Enter + Ctrl + D (to stop input)
+
+🔹 STEP 6: Run Symbol Table version
+flex c_symbol_table.l
+gcc lex.yy.c -o sym
+./sym
+🔹 STEP 7: Run English analyzer
+flex english.l
+gcc lex.yy.c -o eng
+./eng
+⚠️ IMPORTANT (VERY COMMON MISTAKE)
+
+After input, press:
+
+CTRL + D
+
+👉 Otherwise program will keep waiting
+
+----------------------------------------------------
+🚀 1. HOW YOUR PROGRAM WORKS
+
+You have 3 LEX programs:
+
+C Lexical Analyzer (without symbol table)
+C Lexical Analyzer (with symbol table)
+English Parts of Speech Analyzer
+🧠 2. WHAT IS A LEXICAL ANALYZER?
+
+👉 A lexical analyzer:
+
+Reads input program
+Breaks it into tokens
+
+Example:
+
+int a = 10;
+
+👉 Tokens:
+
+Keyword → int  
+Identifier → a  
+Operator → =  
+Constant → 10  
+Symbol → ;
+🔥 3. EXPLANATION OF YOUR PROGRAMS
+🔹 (A) C LEXICAL ANALYZER (WITHOUT SYMBOL TABLE)
+👉 What it does:
+Identifies tokens
+Prints type of each token
+🧠 Working:
+
+LEX rules match patterns:
+
+Pattern	Output
+int	Keyword
+[a-z]	Identifier
+=	Operator
+[0-9]+	Constant
+🧪 Example:
+
+Input:
+
+int a = 10;
+
+Output:
+
+Keyword     : int
+Identifier  : a
+Operator    : =
+Int Const   : 10
+Symbol      : ;
+🔹 (B) C LEXICAL ANALYZER (WITH SYMBOL TABLE)
+👉 What it does:
+Identifies tokens
+Stores them in symbol table
+🧠 Symbol Table Format:
+S.No	Token	Type
+1	int	KEYWORD
+2	a	IDENTIFIER
+3	10	INT CONST
+🧠 Working:
+When token found → store in array
+Print table at end
+🔹 (C) ENGLISH ANALYZER
+👉 What it does:
+Identifies parts of speech
+🧠 Categories:
+Type	Example
+Noun	boy, dog
+Verb	run, eat
+Adjective	big, small
+Article	a, the
+🧪 Example:
+
+Input:
+
+hello tanishk
+
+Output:
+
+Noun : hello
+Noun : tanishk
+🔄 4. FLOW OF LEX PROGRAM
+Input Text
+   ↓
+LEX Scanner
+   ↓
+Pattern Matching
+   ↓
+Token Generation
+   ↓
+Output / Symbol Table
+📝 5. THEORY (WRITE THIS IN EXAM)
+✍️ Definition
+
+A lexical analyzer is a program that converts input stream into tokens by recognizing patterns using regular expressions.
+
+✍️ Functions of Lexical Analyzer
+Removes whitespace
+Identifies tokens
+Classifies tokens
+Passes tokens to parser
+✍️ Tokens
+
+Types:
+
+Keyword
+Identifier
+Operator
+Constant
+Symbol
+✍️ LEX TOOL
+Generates scanner automatically
+Uses regular expressions
+Produces lex.yy.c
+✍️ Symbol Table
+Stores tokens and their types
+Used in later phases
+✍️ Working of LEX
+Define patterns
+Match input
+Execute actions
+Print tokens
+🎯 6. DIFFERENCE (IMPORTANT)
+Feature	Without Table	With Table
+Token detection	✔	✔
+Storage	❌	✔
+Output	Only print	Table
+🧠 7. VIVA QUESTIONS
+❓ What is lexical analyzer?
+
+👉 Converts input into tokens
+
+❓ What is token?
+
+👉 Smallest unit of program
+
+❓ What is lex?
+
+👉 Tool to generate scanner
+
+❓ What is symbol table?
+
+👉 Stores tokens and attributes
+
+❓ Difference between compiler phases?
+
+👉 Lexical → Syntax → Semantic

@@ -1,0 +1,252 @@
+🚀 1. HOW TO RUN (STEP-BY-STEP)
+
+You already have:
+
+ass2.py → Macro Processor
+ass2.asm → Input file
+🔹 Step 1: Go to folder
+cd "/mnt/d/VC CODE/VS CODE PROJECTS"
+🔹 Step 2: Check files
+ls
+
+👉 You should see:
+
+ass2.py
+ass2.asm
+🔹 Step 3: Run program
+python3 ass2.py
+🔹 Step 4: Output will show
+
+You will get:
+
+MNT (Macro Name Table)
+MDT (Macro Definition Table)
+Intermediate Code
+Expanded Code
+🧠 2. WHAT YOUR PROGRAM DOES
+
+👉 This program is a Two-Pass Macro Processor
+
+🔥 PASS 1 DOES
+
+✔ Identifies macro definitions
+✔ Stores macros in tables:
+
+MNT
+MDT
+✔ Converts formal parameters → positional parameters (#1, #2)
+🔥 PASS 2 DOES
+
+✔ Expands macro calls
+✔ Replaces parameters
+✔ Handles nested macros
+
+🔄 FLOW OF PROGRAM
+Input Assembly Program
+        ↓
+PASS 1 → Store Macros (MNT + MDT)
+        ↓
+Intermediate Code (without macros)
+        ↓
+PASS 2 → Expand Macros
+        ↓
+Final Expanded Code
+🧠 3. EXPLANATION (IMPORTANT FOR VIVA)
+🔹 MNT (Macro Name Table)
+
+👉 Stores:
+
+Macro Name → (MDT Index, Parameter Count)
+
+Example:
+
+ADD1 → (0,1)
+ADD5 → (3,3)
+🔹 MDT (Macro Definition Table)
+
+👉 Stores macro body
+
+Example:
+
+0 LOAD X
+1 STORE #1
+2 MEND
+
+👉 #1 → positional parameter
+
+🔹 ALA (Argument List Array)
+
+👉 Used during expansion:
+
+#1 → actual value
+#2 → actual value
+
+Example:
+
+ADD5 D1,D2,D3
+
+👉 ALA:
+
+#1 → D1
+#2 → D2
+#3 → D3
+🔹 INTERMEDIATE CODE
+
+👉 Code without macro definitions
+
+Example:
+
+START
+ADD5 D1,D2,D3
+END
+🔹 EXPANDED CODE
+
+👉 Final code after macro expansion
+
+Example:
+
+START
+STORE D2
+LOAD X
+STORE 5
+LOAD X
+STORE 10
+LOAD D1
+LOAD D3
+END
+📝 4. THEORY (WRITE THIS IN EXAM)
+✍️ Definition
+
+A macro processor replaces macro calls with their corresponding definitions during program execution.
+
+✍️ PASS 1
+Identify macro definitions
+Store in:
+MNT
+MDT
+Convert parameters to positional notation
+✍️ PASS 2
+Expand macro calls
+Replace parameters using ALA
+Generate final expanded code
+✍️ TABLES
+🔹 MNT (Macro Name Table)
+
+Stores:
+
+Macro Name, MDT Index, Parameter Count
+🔹 MDT (Macro Definition Table)
+
+Stores:
+
+Macro instructions
+🔹 ALA (Argument List Array)
+
+Maps:
+
+Formal → Actual parameters
+🧠 5. HOW TO EXPLAIN OUTPUT
+
+If examiner asks:
+
+👉 “Explain macro expansion”
+
+Say:
+
+“Macro calls are replaced using MDT. ALA maps actual arguments to positional parameters. Nested macros are expanded recursively.”
+
+🎯 6. IMPORTANT CONCEPTS
+
+✔ Simple Macro
+✔ Macro with parameters
+✔ Nested Macro
+
+⚠️ FEATURES COVERED
+Feature	Status
+Simple macro	✅
+Parameterized macro	✅
+Nested macro	✅
+🧠 7. VIVA QUICK ANSWERS
+❓ What is macro?
+
+👉 Reusable code block
+
+❓ What is MNT?
+
+👉 Stores macro name and pointer
+
+❓ What is MDT?
+
+👉 Stores macro body
+
+❓ What is ALA?
+
+👉 Maps parameters
+
+❓ Why macro processor?
+
+👉 Avoid code repetition
+
+🎯 SHORT REVISION
+PASS 1 → MNT + MDT
+PASS 2 → EXPANSION
+
+
+
+--------------------
+theory
+
+✅ FINAL PERFECT THEORY (WRITE THIS)
+
+You can directly copy this in exam 👇
+
+📝 ✍️ TWO-PASS MACRO PROCESSOR
+🔹 Definition
+
+A macro processor replaces macro calls with their corresponding definitions to avoid code repetition.
+
+🔹 Pass 1
+Identifies macro definitions
+Stores macro details in:
+MNT (Macro Name Table)
+MDT (Macro Definition Table)
+Converts formal parameters into positional parameters (#1, #2, etc.)
+🔹 Pass 2
+Expands macro calls
+Uses ALA (Argument List Array)
+Replaces positional parameters with actual arguments
+Generates final expanded code
+🔹 Tables Used
+1. MNT (Macro Name Table)
+
+Stores:
+
+Macro Name | MDT Index | Parameter Count
+2. MDT (Macro Definition Table)
+
+Stores:
+
+Macro instructions (body)
+3. ALA (Argument List Array)
+
+Stores mapping:
+
+Formal Parameters → Actual Parameters
+🔹 Working
+Read input program
+Store macro definitions (Pass 1)
+Remove macro definitions → Intermediate Code
+Expand macro calls (Pass 2)
+Generate final expanded code
+🔹 Advantages
+Reduces code duplication
+Improves readability
+Saves programming time
+🎯 SHORT REVISION (WRITE AT END)
+PASS 1 → MNT + MDT
+PASS 2 → EXPANSION USING ALA
+🧠 VIVA ONE-LINERS
+Macro → reusable code block
+MNT → macro info
+MDT → macro body
+ALA → parameter mapping

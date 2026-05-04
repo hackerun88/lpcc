@@ -1,0 +1,159 @@
+🚀 1. HOW TO RUN (STEP-BY-STEP)
+
+You already have:
+
+ass1.py → your Python assembler
+ass1.asm → input assembly program
+🔹 Step 1: Go to your folder
+cd "/mnt/d/VC CODE/VS CODE PROJECTS"
+🔹 Step 2: Check files
+ls
+
+👉 You should see:
+
+ass1.py
+ass1.asm
+🔹 Step 3: Run the program
+python3 ass1.py
+🔹 Step 4: Output will be printed
+
+You will get:
+
+Intermediate Code
+Symbol Table
+Literal Table
+Pool Table
+Errors
+🧠 2. WHAT YOUR PROGRAM DOES
+
+Your program is a Two-Pass Assembler (Pass 1 implemented)
+
+🔥 PASS 1 DOES:
+
+✔ Assign addresses (Location Counter - LC)
+✔ Create tables:
+
+Symbol Table (SYMTAB)
+Literal Table (LITTAB)
+Pool Table (POOLTAB)
+✔ Generate Intermediate Code
+🔄 FLOW OF PROGRAM
+Input Assembly Code
+        ↓
+Read Line by Line
+        ↓
+Update LC
+        ↓
+Build Tables
+        ↓
+Generate Intermediate Code
+🧠 3. EXPLANATION (IMPORTANT FOR VIVA)
+🔹 SYMBOL TABLE (SYMTAB)
+
+👉 Stores:
+
+Symbol → Address
+
+Example:
+
+A → 100
+B → 111
+🔹 LITERAL TABLE (LITTAB)
+
+👉 Stores:
+
+='5' → address
+='10' → address
+🔹 POOL TABLE (POOLTAB)
+
+👉 Stores:
+
+Start index of literals
+
+👉 Used during:
+
+LTORG / END
+🔹 INTERMEDIATE CODE
+
+👉 Format:
+
+(Class, Opcode) (Operands)
+
+Example:
+
+(IS,11) (S,1)
+
+Where:
+
+IS → Imperative Statement
+S → Symbol
+L → Literal
+📝 4. THEORY (WRITE THIS IN EXAM)
+✍️ Definition
+
+A two-pass assembler translates assembly language into machine code in two phases.
+
+✍️ PASS 1
+Assign addresses using LC
+Build:
+Symbol Table
+Literal Table
+Pool Table
+Generate Intermediate Code
+✍️ PASS 2
+Uses tables
+Generates final machine code
+✍️ TABLES
+🔹 Symbol Table
+
+Stores symbol name and address
+
+🔹 Literal Table
+
+Stores literals and assigned addresses
+
+🔹 Pool Table
+
+Stores starting index of each literal pool
+
+✍️ INTERMEDIATE CODE
+Machine-independent representation
+Used for second pass
+⚠️ ERRORS HANDLED
+
+Your program detects:
+
+✔ Invalid mnemonic
+✔ Duplicate symbol
+✔ Symbol not declared
+✔ Symbol not used (warning)
+
+🧠 5. HOW TO EXPLAIN OUTPUT
+
+If examiner asks:
+
+👉 “Explain output”
+
+Say:
+
+“Intermediate code is generated using opcode and operand classes. Symbol table stores variables and addresses. Literal table stores constants. Pool table manages literal groups. Errors like duplicate symbol and undefined symbol are also detected.”
+
+🎯 6. SHORT REVISION (VERY IMPORTANT)
+PASS 1 → TABLES + INTERMEDIATE CODE
+PASS 2 → MACHINE CODE
+🧠 VIVA QUICK ANSWERS
+❓ What is LC?
+
+👉 Location Counter (tracks address)
+
+❓ What is LTORG?
+
+👉 Assigns addresses to literals
+
+❓ Why two-pass?
+
+👉 To handle forward references
+
+❓ What is literal?
+
+👉 Constant value (='5')

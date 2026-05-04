@@ -1,0 +1,224 @@
+🚀 STEP-BY-STEP (YOUR CODE)
+
+You are already in:
+
+/mnt/d/VC CODE/VS CODE PROJECTS
+🔹 STEP 1: Make sure file exists
+
+Run:
+
+ls
+
+👉 You should see:
+
+ass5p.py
+🔹 STEP 2: Run the program
+
+👉 Use this exact command:
+
+python3 ass5p.py
+🔹 STEP 3: Give input
+
+Example:
+
+Enter number of TAC lines: 4
+Enter TAC:
+t1 = a + 0
+t2 = b * 1
+t3 = c * 0
+t4 = 2 + 3
+🔹 STEP 4: Output you should get
+--- OPTIMIZED CODE ---
+t1 = a
+t2 = b
+t3 = 0
+t4 = 5
+⚠️ VERY IMPORTANT (EXAM)
+
+👉 Input format MUST be exactly like:
+
+t1 = a + 0   ✅
+
+❌ Not:
+
+t1=a+0       ❌
+❌ YOUR PREVIOUS ERROR
+
+You wrote:
+
+python 3 ass5p.py   ❌
+
+👉 Correct is:
+
+python3 ass5p.py   ✅
+🧠 QUICK MEMORY TRICK
+python3 filename.py
+🚀 IF STILL NOT WORKING
+
+Run:
+
+python3 --version
+
+
+----------------------------------------------
+theory
+🚀 1. WHAT YOUR PROGRAM DOES
+
+Your code:
+
+👉 It takes Three Address Code (TAC) as input
+👉 Applies optimization techniques
+👉 Produces simplified (optimized) code
+
+🔄 FLOW OF PROGRAM
+Input TAC
+   ↓
+Read each instruction
+   ↓
+Apply optimization rules
+   ↓
+Generate optimized code
+🧠 2. EXPLANATION OF PROGRAM (IMPORTANT)
+🔹 Step 1: Input
+n = int(input("Enter number of TAC lines: "))
+
+👉 User gives number of lines
+
+🔹 Step 2: Read TAC
+code.append(input())
+
+Example input:
+
+t1 = a + 0
+t2 = b * 1
+t3 = c * 0
+t4 = 2 + 3
+🔹 Step 3: Optimization Logic
+🔥 (A) CONSTANT FOLDING
+if op1.isdigit() and op2.isdigit():
+
+👉 Example:
+
+2 + 3 → 5
+
+✔ Output:
+
+t4 = 5
+🔥 (B) ALGEBRAIC SIMPLIFICATION
+✔ Rule 1:
+a + 0 → a
+✔ Rule 2:
+0 + a → a
+✔ Rule 3:
+a * 1 → a
+✔ Rule 4:
+1 * a → a
+✔ Rule 5:
+a * 0 → 0
+🧪 3. DRY RUN (VERY IMPORTANT)
+Input:
+t1 = a + 0
+t2 = b * 1
+t3 = c * 0
+t4 = 2 + 3
+Step-by-step:
+Line 1:
+t1 = a + 0
+
+👉 Rule:
+
+a + 0 → a
+
+✔ Output:
+
+t1 = a
+Line 2:
+t2 = b * 1
+
+👉 Rule:
+
+b * 1 → b
+
+✔ Output:
+
+t2 = b
+Line 3:
+t3 = c * 0
+
+👉 Rule:
+
+c * 0 → 0
+
+✔ Output:
+
+t3 = 0
+Line 4:
+t4 = 2 + 3
+
+👉 Rule:
+
+2 + 3 → 5
+
+✔ Output:
+
+t4 = 5
+📝 4. THEORY (WRITE THIS IN EXAM)
+✍️ Definition
+
+Code optimization is the process of improving intermediate code to make it more efficient without changing its output.
+
+✍️ Techniques Used
+🔹 1. Constant Folding
+Evaluate constant expressions at compile time
+
+Example:
+
+2 + 3 → 5
+🔹 2. Algebraic Simplification
+
+Apply mathematical identities:
+
+a + 0 → a
+a * 1 → a
+a * 0 → 0
+🔹 3. Strength Reduction (Optional)
+a * 2 → a + a
+🔹 4. Dead Code Elimination (mention only)
+Remove unused code
+✍️ Working
+Read TAC instructions
+Identify patterns
+Apply optimization rules
+Replace expressions
+Generate optimized code
+✍️ Advantages
+Reduces execution time
+Improves performance
+Reduces memory usage
+🎯 IMPORTANT POINTS
+
+✔ Does not change output
+✔ Improves efficiency
+✔ Works on intermediate code
+
+🧠 5. VIVA QUESTIONS
+❓ What is code optimization?
+
+👉 Improving code efficiency
+
+❓ What is constant folding?
+
+👉 Evaluate constants at compile time
+
+❓ Example of simplification?
+
+👉 a * 1 → a
+
+❓ Why optimization?
+
+👉 Faster execution
+
+🎯 SHORT REVISION
+CONSTANT → 2+3=5
+ZERO RULE → a*0=0
+ONE RULE → a*1=a
